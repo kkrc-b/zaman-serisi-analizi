@@ -16,7 +16,7 @@ library(stats)
 # ------------------------------------------------------------------------------
 # 1. VERI SETININ YUKLENMESI VE OZET ISTATISTIKLER
 # ------------------------------------------------------------------------------
-ets2_veri_seti <- read_csv("C:/Users/kaan/Desktop/odev/ETS2_monthly_players_2013-2022.csv")
+ets2_veri_seti <- read_csv("data/ETS2_monthly_players_2013-2022.csv")
 names(ets2_veri_seti) <- c("Tarih", "Oyuncu_Sayisi")
 
 
