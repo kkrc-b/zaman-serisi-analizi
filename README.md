@@ -1,33 +1,169 @@
-# Zaman Serisi Analizi: Aylık Satış Serisi (1985–1991)
+# Zaman Serisi Analizi: Euro Truck Simulator 2 (ETS2)
 
-Bu proje, 1985–1991 dönemine ait aylık satış (`satis`) zaman serisinin durağanlığının incelenmesi, Box-Jenkins (ARIMA/SARIMA) yaklaşımıyla aday modellerin oluşturulup karşılaştırılması, kalıntıların akgürültü varsayımının test edilmesi ve ileriye dönük öngörü üretilmesi amacıyla hazırlanmıştır[cite: 1, 393, 394]. Çalışmada metodolojik çerçeve olarak Cem Kadılar ve Hatice Öncel Çekim'in *SPSS ve R Uygulamalı Zaman Serileri Analizine Giriş* kaynağı esas alınmıştır[cite: 27, 28].
+Euro Truck Simulator 2 (ETS2) oyununun Steam platformundaki aylık ortalama oyuncu sayılarının zaman serisi yöntemleriyle incelendiği bu projede; trend, mevsimsellik ve otokorelasyon yapıları değerlendirilmiş, farklı modelleme yaklaşımları karşılaştırılarak uygun tahmin modeli belirlenmiştir.
 
-## 1. Veri Seti Özeti
-- **Değişken:** `satis` (zaman ekseni için `year_`, `month_`, `date_` değişkenleri tanımlı)[cite: 1, 393]
-- **Frekans / Periyot:** Aylık veri, mevsimsel periyot `s = 12`[cite: 1, 46, 394]
-- **Dönem / Gözlem Sayısı:** Ocak 1985 – Aralık 1991 (`JAN 1985` – `DEC 1991`, 84 aylık gözlem)[cite: 1, 394]
-- **Kaynak / Not:** Zaman serileri uygulaması kapsamında kullanılan aylık satış verisi (`7.b. uygulama.sav` / `.csv`)[cite: 1, 393]
+Çalışma, Hacettepe Üniversitesi İstatistik Bölümü İST 489 – Zaman Serileri Analizi dersi kapsamında hazırlanmıştır.
 
-## 2. Analiz Adımları
-1. **İlk İnceleme ve Zaman Grafiği:** Zaman serisi grafiği incelendiğinde seride yukarı yönlü genel bir artış eğilimi (trend) ve her yıl sonuna doğru belirginleşen düzenli bir mevsimsel dalgalanma gözlemlenmiştir[cite: 46, 394].
-2. **ACF / PACF ve Durağanlaştırma:** Ham serinin ACF ve PACF grafiklerinde trend etkisi ve periyot katlarında (12, 24, 36. gecikmeler) mevsimsel sıçramalar görüldüğünden 1. fark (`d = 1`) ve 1. mevsimsel fark (`D = 1`, `s = 12`) uygulanarak serinin durağanlığı kontrol edilmiştir[cite: 54, 395, 396, 397, 398].
-3. **Aday Modeller ve Eleme:** Durağanlaşmış serinin ACF ve PACF grafiklerindeki gecikme davranışlarına göre aday ARIMA/SARIMA modelleri kurulmuş; parametre anlamlılığı (`Sig. < 0.05`), kalıntıların akgürültü yapısı (Ljung-Box testinde `Sig. > 0.05`) ve bilgi kriteri (en düşük `Normalized BIC`) ölçütleriyle değerlendirilmiştir[cite: 7, 23, 59, 397, 398].
-4. **Öngörü ve Raporlama:** Seçilen nihai model ile ileriye dönük öngörü değerleri ve alt/üst güven sınırları üretilmiş, gözlenen ve tahmin değerlerinin uyumu raporlanmıştır[cite: 23, 24].
+## Proje Hakkında
 
-## 3. Model Karşılaştırma Özeti
-| Aday Model | Parametreler | Kalıntılar (Akgürültü) | Normalized BIC | Durum |
-| :--- | :--- | :--- | :--- | :--- |
-| `ARIMA(0,1,1)(0,1,1)12` | `MA(1)` anlamlı (`Sig. < 0.001`), mevsimsel `MA(1)` anlamsız (`Sig. = 0.639`) | Değerlendirildi | Karşılaştırma adayı | Anlamsız mevsimsel terim nedeniyle elendi[cite: 400] |
-| `ARIMA(0,1,1)(0,1,0)12` | `MA(1)` anlamlı (`Sig. < 0.001`) | Akgürültü (`Ljung-Box Sig. = 0.221 > 0.05`) | `11.225` | Geçerli ve tutumlu aday model[cite: 401] |
-| `ARIMA(0,1,1)(1,1,0)12` | `MA(1)` anlamlı (`Sig. < 0.001`), mevsimsel `AR(1)` anlamsız (`Sig. = 0.662`) | Değerlendirildi | Karşılaştırma adayı | Anlamsız mevsimsel terim nedeniyle elendi[cite: 402] |
+- **Proje:** Euro Truck Simulator 2 Aylık Ortalama Oyuncu Sayısı Analizi
+- **Veri dönemi:** Ocak 2013 – Haziran 2022
+- **Gözlem sayısı:** 114
+- **Veri frekansı:** Aylık
+- **Mevsimsel periyot:** 12
+- **Programlama dili:** R
+- **Temel metodoloji:** Zaman serisi analizi ve Box-Jenkins yaklaşımı
 
-## 4. Temel Bulgular ve Öngörü
-- **Seçilen Model:** Mevsimsel fark ve 1. fark (`d = 1, D = 1, s = 12`) altında anlamlı kısa dönem hareketli ortalama yapısına ve akgürültü kalıntılara (`Ljung-Box Sig. = 0.221 > 0.05`) sahip sade model (`ARIMA(0,1,1)(0,1,0)12`, `Normalized BIC = 11.225`) öne çıkmıştır[cite: 397, 401].
-- **Özet Yorum:** Seri güçlü yıllık mevsimsel döngü ve yukarı yönlü eğilim sergilemektedir; fark işlemleri sonrasında elde edilen model kalıntılarında otokorelasyon kalmadığı görülmüş ve seçilen modelle ileri dönem öngörüleri güven sınırlarıyla birlikte raporlanmıştır[cite: 23, 24, 59, 394, 397].
+## Veri Seti
 
-## 5. Repo Yapısı ve Kullanım
-- `data/`: Analizde kullanılan `.csv` (veya `.sav`) satış veri seti[cite: 1, 393]
-- `code/`: Veri hazırlama, durağanlık kontrolü, modelleme ve öngörü adımlarını içeren `.R` kod dosyası[cite: 90, 94, 97]
-- `report/`: Hazırlanan analiz raporunun `.pdf` ve `.docx` sürümleri
+Çalışmada Euro Truck Simulator 2 oyununun Steam platformunda kaydedilen aylık ortalama oyuncu sayıları kullanılmıştır.
 
-R kodunu çalıştırmak için ilgili `.R` dosyasını R / RStudio üzerinde açıp `forecast` ve veri okuma paketlerinin yüklü olduğundan emin olmalı ve `data/` klasöründeki `.csv` dosya yolunu çalışma dizinine göre kontrol etmelisin[cite: 90, 92, 97].
+Veri seti Ocak 2013 ile Haziran 2022 arasındaki 114 aylık gözlemi içermektedir. Eksik gözlem bulunmamaktadır.
+
+Özet istatistikler:
+
+| İstatistik | Değer |
+|---|---:|
+| Gözlem sayısı | 114 |
+| Minimum | 488,02 |
+| Maksimum | 28.667,30 |
+| Ortalama | 12.888 |
+| Medyan | 14.008 |
+| Standart sapma | 7.323,09 |
+
+Veri kaynağı: SteamCharts / SteamDB – Euro Truck Simulator 2 Monthly Average Players (Kaggle veri seti).
+
+## Uygulanan Analiz Yöntemleri
+
+### 1. Zaman Serisinin İncelenmesi
+
+- Zaman serisi grafiği
+- Özet istatistikler
+- Otokorelasyon fonksiyonu (ACF)
+- Kısmi otokorelasyon fonksiyonu (PACF)
+
+### 2. Durağanlaştırma
+
+- Mevsimsel fark alma (D = 1)
+- Birinci dereceden fark alma (d = 1)
+- Fark alınmış serinin ACF ve PACF grafiklerinin incelenmesi
+
+### 3. Ayrıştırma Modelleri
+
+- Toplamsal ayrıştırma
+- Çarpımsal ayrıştırma
+
+### 4. Mevsimsel Regresyon Modelleri
+
+- Toplamsal mevsimsel regresyon
+- Çarpımsal mevsimsel regresyon
+- Harmonik terimler kullanılarak mevsimsel yapının modellenmesi
+
+### 5. Üstel Düzleştirme Yöntemleri
+
+- Toplamsal Winters yöntemi: ETS(A,A,A)
+- Çarpımsal Winters yöntemi: ETS(M,A,M)
+
+### 6. Box-Jenkins Yöntemi
+
+- ARIMA/SARIMA aday modellerinin belirlenmesi
+- Parametre anlamlılıklarının incelenmesi
+- AIC ve BIC bilgi kriterleriyle model karşılaştırması
+- Artıkların ACF ve PACF analizleri
+- Ljung-Box testi ile akgürültü varsayımının kontrolü
+- Nihai model ile 12 aylık öngörü
+
+## Model Karşılaştırması ve Bulgular
+
+Uygulanan yöntemler, artıkların akgürültü özelliği ve bilgi kriterleri dikkate alınarak değerlendirilmiştir.
+
+| Yöntem / Model | BIC | AIC | Ljung-Box p (lag 42) |
+|---|---:|---:|---:|
+| Toplamsal Winters ETS(A,A,A) | 2310,49 | 2263,98 | 0,2290 |
+| Çarpımsal Winters ETS(M,A,M) | 2462,08 | 2415,56 | 0,9086 |
+| SARIMA(1,1,1)(2,1,0)[12] | **1826,94** | **1813,86** | **0,2953** |
+
+Ayrıştırma ve mevsimsel regresyon modellerinde artıkların akgürültü varsayımını sağlamadığı görülmüştür.
+
+Winters modellerinin her ikisi de Ljung-Box testi açısından geçerli bulunmuştur. Ancak bilgi kriterleri bakımından toplamsal Winters modeli daha başarılıdır.
+
+Box-Jenkins yaklaşımıyla belirlenen SARIMA modeli ise en düşük AIC ve BIC değerlerine ulaşmış ve artık analizlerinde akgürültü varsayımını sağlamıştır.
+
+### Nihai Model
+
+**ARIMA(1,1,1)(2,1,0)[12]**
+
+Modelin seçiminde dört anlamlı parametreye sahip olması, düşük bilgi kriterleri ve artıkların akgürültü özelliği belirleyici olmuştur.
+
+- BIC: 1826,94
+- AIC: 1813,86
+- Ljung-Box p-değeri (lag 24): 0,1927
+- Ljung-Box p-değeri (lag 42): 0,2953
+- MAPE: %8,07
+- MAE: 1.084,64
+- RMSE: 1.658,41
+
+### 12 Aylık Öngörü
+
+Seçilen SARIMA modeli kullanılarak Temmuz 2022 – Haziran 2023 dönemi için 12 aylık ileriye dönük öngörü üretilmiştir.
+
+Model, serinin geçmişteki yükselen trendini ve mevsimsel hareketlerini dikkate alarak gelecek dönem oyuncu sayılarının tahmin edilmesini sağlamıştır.
+
+## Kullanılan Teknolojiler ve Paketler
+
+- **R:** İstatistiksel analiz ve modelleme
+- `readr`: Veri setinin okunması
+- `forecast`: Zaman serisi modelleme ve öngörü
+- `lmtest`: İstatistiksel testler
+- `stats`: Temel istatistiksel işlemler
+
+## Proje Dosya Yapısı
+
+```text
+zaman-serisi-analizi/
+│
+├── data/
+│   └── ETS2_monthly_players_2013-2022.csv
+│
+├── code/
+│   └── IST489_Analiz.R
+│
+├── report/
+│   ├── IST489_Rapor.pdf
+│   └── IST489_Rapor.docx
+│
+└── README.md
+```
+
+## Çalıştırma
+
+Projeyi bilgisayarınıza indirdikten sonra:
+
+1. R veya RStudio ortamında projeyi açın.
+2. Gerekli paketleri yükleyin:
+
+```r
+install.packages(c("readr", "forecast", "lmtest"))
+```
+
+3. R kodunda veri dosyasının yolunu proje ana dizinine göre ayarlayın:
+
+```r
+dosya_yolu <- "data/ETS2_monthly_players_2013-2022.csv"
+```
+
+4. `code/IST489_Analiz.R` dosyasını çalıştırın.
+
+**Not:** Veri dosyasının doğru okunabilmesi için R çalışma dizininin proje ana dizini olması gerekir.
+
+## Kaynakça
+
+1. Kadılar, C. ve Öncel Çekim, H. (2024). *SPSS ve R Uygulamalı Zaman Serileri Analizine Giriş* (4. Baskı). Seçkin Yayıncılık.
+2. SteamCharts / SteamDB. Euro Truck Simulator 2 Monthly Average Players (2013–2022). Kaggle veri seti.
+
+---
+
+**Hazırlayan:** Muzaffer Kaan Karcı  
+**Üniversite:** Hacettepe Üniversitesi  
+**Bölüm:** İstatistik  
+**Ders:** İST 489 – Zaman Serileri Analizi
